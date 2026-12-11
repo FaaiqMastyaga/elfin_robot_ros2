@@ -20,6 +20,16 @@ controller_manager:
         - elfin_joint5
         - elfin_joint6
 
+    elfin_servo_controller:
+      type: position_controllers/JointGroupPositionController
+      joints:
+        - elfin_joint1
+        - elfin_joint2
+        - elfin_joint3
+        - elfin_joint4
+        - elfin_joint5
+        - elfin_joint6
+
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
 
@@ -50,3 +60,18 @@ elfin_arm_controller:
       elfin_joint4: { trajectory: 0.2, goal: 0.1 }
       elfin_joint5: { trajectory: 0.2, goal: 0.1 }
       elfin_joint6: { trajectory: 0.2, goal: 0.1 }
+
+elfin_servo_controller:
+  ros__parameters:
+    joints:
+     - elfin_joint1
+     - elfin_joint2
+     - elfin_joint3
+     - elfin_joint4
+     - elfin_joint5
+     - elfin_joint6
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
