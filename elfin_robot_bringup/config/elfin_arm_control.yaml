@@ -10,7 +10,7 @@
 
 controller_manager:
   ros__parameters:
-    update_rate: 2000
+    update_rate: 1000
 
     elfin_arm_controller:
       type: joint_trajectory_controller/JointTrajectoryController
