@@ -102,15 +102,15 @@ def generate_launch_description():
     )
 
     # ***** CONTROLLERS ***** #
-    load_joint_trajectory_controller = ExecuteProcess(
-        cmd=['ros2', 'control', 'load_controller', '--set-state', 'active',
-             'elfin_arm_controller'],
-        output='screen'
-    )
-
     load_joint_state_broadcaster = ExecuteProcess(
         cmd=['ros2', 'control', 'load_controller', '--set-state', 'active',
              'joint_state_broadcaster'],
+        output='screen'
+    )
+
+    load_joint_trajectory_controller = ExecuteProcess(
+        cmd=['ros2', 'control', 'load_controller', '--set-state', 'active',
+             'elfin_arm_controller'],
         output='screen'
     )
 
@@ -265,6 +265,7 @@ def generate_launch_description():
             {'use_sim_time': True},
         ],
         output='screen',
+        arguments=['--ros-args', '--log-level', 'ERROR']
     )
 
     return LaunchDescription([
